@@ -4,6 +4,25 @@
   
     
     <entry>
+      <title>open飞机</title>
+      <link href="/2026/09/11/open%E9%A3%9E%E6%9C%BA/"/>
+      <url>/2026/09/11/open%E9%A3%9E%E6%9C%BA/</url>
+      
+        <content type="html"><![CDATA[<!-- 开启渐变分割色块，删除注释符号即可启用 --><!-- <div class="gradient-picker-box" style="width:100%;height:8px;border-radius:4px;margin:24px 0;background:linear-gradient(135deg,#667eea,#764ba2);"></div> --><p><a class="gradient-btn" href="https://openvpn.net/connect-docs/connect-for-windows.html" target="_blank">win客户端</a></p><p><a class="gradient-btn" href="https://account.protonvpn.com/downloads" target="_blank">配置文件下载</a><br><br><br><br></p><div class="video-container"><iframe width="1108" height="623" src="https://www.youtube.com/embed/QW0_9FCf-UU" title="proton VPN隐藏玩法大揭秘！实现秒连接，送免费plus会员服务，免费用户YouTube跑14.7万+，采用账户配置文件提取+UDP协议连接，用openVPN connect上网连接，秒杀付费！" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><style>.video-container {    position: relative;    width: 100%;    padding-top: 56.25%; /* 16:9视频比例 */}.video-container iframe {    position: absolute;    top: 0;    left: 0;    width: 100%;    height: 100%;}</style>]]></content>
+      
+      
+      <categories>
+          
+          <category> 客户端 </category>
+          
+      </categories>
+      
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>图床</title>
       <link href="/2026/09/10/%E5%9B%BE%E5%BA%8A/"/>
       <url>/2026/09/10/%E5%9B%BE%E5%BA%8A/</url>
