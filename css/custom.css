@@ -16,4 +16,46 @@
   height: 50px !important;                     /* 图标高度 */
   padding: 0 !important;
   background: url("/img/logo.svg") no-repeat center / contain !important;
+} 
+/* ================= 顶部菜单美化 ================= */
+
+/* 【1】顶级菜单：悬浮渐变胶囊 + 上浮发光 */
+#nav #menus .menus_item > a {
+  border-radius: 10px !important;
+  transition: all .3s !important;
+}
+#nav #menus .menus_item:hover > a {
+  color: #fff !important;
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(118, 75, 162, .4);
+}
+
+/* 【2】下拉菜单卡片：圆角 + 大阴影 */
+#nav #menus .menus_item_child {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12) !important;
+  overflow: hidden;
+  border: 1px solid rgba(102, 126, 234, .15);
+}
+
+/* 【3】下拉菜单每一项：悬浮淡紫渐变底 */
+#nav #menus .menus_item_child a {
+  border-radius: 8px !important;
+  transition: all .3s !important;
+}
+#nav #menus .menus_item_child a:hover {
+  background: linear-gradient(135deg, rgba(102,126,234,.15), rgba(118,75,162,.15)) !important;
+  color: #667eea !important;
+  transform: translateX(3px);
+}
+
+/* 【4】菜单小图标：悬浮时旋转一下（花里胡哨彩蛋） */
+#nav #menus .menus_item > a i,
+#nav #menus .menus_item_child a i {
+  display: inline-block;
+  transition: transform .3s;
+}
+#nav #menus .menus_item:hover > a i {
+  transform: rotate(360deg);
 }
