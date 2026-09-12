@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 300 72" style="max-width: 300px;">
+  <defs>
+    <linearGradient id="ivory" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdfcf5"/>
+      <stop offset="100%" stop-color="#d8c9a3"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="72" rx="16" fill="#0f2a1d"/>
+  
+  <rect x="5" y="5" width="290" height="62" rx="12" fill="none" stroke="#c9a86a" stroke-width="1.2" opacity="0.8"/>
+  
+  <path d="M10,58 Q30,50 25,38 Q40,42 45,30 M14,60 Q22,44 12,36" stroke="#c9a86a" stroke-width="1.5" fill="none" opacity="0.85"/>
+  <circle cx="45" cy="26" r="4" fill="#c9385a"/><circle cx="45" cy="26" r="1.8" fill="#7a1230"/>
+  
+  <path d="M290,58 Q270,50 275,38 Q260,42 255,30 M286,60 Q278,44 288,36" stroke="#c9a86a" stroke-width="1.5" fill="none" opacity="0.85"/>
+  <circle cx="255" cy="26" r="4" fill="#c9385a"/><circle cx="255" cy="26" r="1.8" fill="#7a1230"/>
+  
+  <text x="150" y="46" font-family="'SimSun','Noto Serif SC',serif" font-size="27" font-weight="bold" fill="url(#ivory)" text-anchor="middle" letter-spacing="6">人心险如山川</text>
+  
+  <text x="150" y="61" font-family="'SimSun',serif" font-size="8" fill="#c9a86a" text-anchor="middle" letter-spacing="2" opacity="0.7">◈ MOUNTAINS AND RIVERS ◈</text>
+</svg>

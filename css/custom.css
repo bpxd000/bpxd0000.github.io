@@ -1,10 +1,19 @@
-/* AnZhiYu首页文章卡片磨砂透明 */
-#recent-posts > .recent-post-item {
-    background: rgba(255, 255, 255, 0.12) !important;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-/* 浅色模式适配 */
-[data-theme="light"] #recent-posts > .recent-post-item {
-    background: rgba(255, 255, 255, 0.65) !important;
+/* ===== 替换左上角站点图标 ===== */
+#site-name img,
+#site-logo img,
+.site-name-img {
+  content: url("/img/logo.svg");
+  height: 40px;
+  width: auto;
+  border-radius: 10px;
+  vertical-align: middle;
+} 
+/* ===== 替换左上角站点标题为图片logo ===== */
+#site-name .title,
+#site-logo .title {
+  font-size: 0 !important;                     /* 隐藏原文字 */
+  width: 210px !important;                     /* 图标宽度 */
+  height: 50px !important;                     /* 图标高度 */
+  padding: 0 !important;
+  background: url("/img/logo.svg") no-repeat center / contain !important;
 }
