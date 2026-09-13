@@ -15,5 +15,5 @@
   width: 210px !important;                     /* 图标宽度 */
   height: 50px !important;                     /* 图标高度 */
   padding: 0 !important;
-  background: url("/img/logo.png") no-repeat center / contain !important;
+  background: url("/img/logo.svg") no-repeat center / contain !important;
 } 
