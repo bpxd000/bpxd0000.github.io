@@ -1,0 +1,77 @@
+/* ============================================================
+   站点 Logo 全终端自适应方案
+   基准：300×72（比例 4.1667 : 1）
+   ============================================================ */
+
+:root {
+  --logo-w: 300;
+  --logo-h: 72;
+  --logo-ratio: 4.1667;
+
+  --logo-width: clamp(150px, 22vw, 300px);
+  --logo-height: calc(var(--logo-width) / var(--logo-ratio));
+  --logo-radius: clamp(8px, calc(var(--logo-width) / 18.75), 16px);
+}
+
+/* ===== 图标形态 ===== */
+#site-name img,
+#site-logo img,
+.site-name-img {
+  content: url("/img/logo.svg");
+  display: block;                 /* 块级，不再参与行内基线对齐 */
+  width: var(--logo-width);
+  height: var(--logo-height);
+  max-width: 100%;
+  border-radius: var(--logo-radius);
+  object-fit: contain;
+  /* vertical-align 已移除：block 下无效，会触发属性忽略警告 */
+}
+
+/* ===== 文字标题替换为图片 ===== */
+#site-name .title,
+#site-logo .title {
+  display: block;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  width: var(--logo-width) !important;
+  height: var(--logo-height) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: url("/img/logo.svg") no-repeat center / contain !important;
+  border-radius: var(--logo-radius);
+}
+
+/* ===== 头部容器：flex 居中，不依赖 vertical-align ===== */
+#site-header,
+.navbar {
+  min-height: calc(var(--logo-height) + 12px);
+  padding-top: clamp(3px, 0.5vw, 6px);
+  padding-bottom: clamp(3px, 0.5vw, 6px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== 极窄屏兜底 ===== */
+@media (max-width: 340px) {
+  :root {
+    --logo-width: 140px;
+  }
+}
+
+/* ===== 大屏锁定上限 ===== */
+@media (min-width: 1600px) {
+  :root {
+    --logo-width: 300px;
+  }
+}
+
+/* ===== 暗色模式柔光（可选） ===== */
+@media (prefers-color-scheme: dark) {
+  #site-name img,
+  #site-logo img,
+  .site-name-img {
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.25));
+  }
+}

@@ -1,16 +1,16 @@
 /* ============================================================
-   站点 Logo 全终端自适应方案
+   站点 Logo — 全终端自适应
    基准：300×72（比例 4.1667 : 1）
+   PC ≥1024 | 平板 768~1024 | 移动 ≤768
    ============================================================ */
 
 :root {
-  --logo-w: 300;
-  --logo-h: 72;
   --logo-ratio: 4.1667;
 
-  --logo-width: clamp(150px, 22vw, 300px);
+  /* 桌面默认档 */
+  --logo-width: clamp(220px, 20vw, 320px);
   --logo-height: calc(var(--logo-width) / var(--logo-ratio));
-  --logo-radius: clamp(8px, calc(var(--logo-width) / 18.75), 16px);
+  --logo-radius: clamp(12px, calc(var(--logo-width) / 20), 18px);
 }
 
 /* ===== 图标形态 ===== */
@@ -18,13 +18,12 @@
 #site-logo img,
 .site-name-img {
   content: url("/img/logo.svg");
-  display: block;                 /* 块级，不再参与行内基线对齐 */
+  display: block;
   width: var(--logo-width);
   height: var(--logo-height);
   max-width: 100%;
   border-radius: var(--logo-radius);
   object-fit: contain;
-  /* vertical-align 已移除：block 下无效，会触发属性忽略警告 */
 }
 
 /* ===== 文字标题替换为图片 ===== */
@@ -42,32 +41,71 @@
   border-radius: var(--logo-radius);
 }
 
-/* ===== 头部容器：flex 居中，不依赖 vertical-align ===== */
+/* ===== 头部容器 ===== */
 #site-header,
 .navbar {
-  min-height: calc(var(--logo-height) + 12px);
-  padding-top: clamp(3px, 0.5vw, 6px);
-  padding-bottom: clamp(3px, 0.5vw, 6px);
+  min-height: calc(var(--logo-height) + 16px);
+  padding-top: clamp(6px, 0.5vw, 10px);
+  padding-bottom: clamp(6px, 0.5vw, 10px);
   box-sizing: border-box;
   display: flex;
   align-items: center;
 }
 
-/* ===== 极窄屏兜底 ===== */
-@media (max-width: 340px) {
+/* ============================================================
+   平板：768px ~ 1024px
+   ============================================================ */
+@media (max-width: 1024px) {
   :root {
-    --logo-width: 140px;
+    --logo-width: clamp(180px, 22vw, 240px);
+    --logo-radius: clamp(10px, calc(var(--logo-width) / 20), 14px);
+  }
+
+  #site-header,
+  .navbar {
+    min-height: calc(var(--logo-height) + 12px);
   }
 }
 
-/* ===== 大屏锁定上限 ===== */
-@media (min-width: 1600px) {
+/* ============================================================
+   移动端：≤ 768px
+   ============================================================ */
+@media (max-width: 768px) {
   :root {
-    --logo-width: 300px;
+    --logo-width: clamp(140px, 40vw, 200px);
+    --logo-radius: clamp(8px, calc(var(--logo-width) / 20), 12px);
+  }
+
+  #site-header,
+  .navbar {
+    min-height: calc(var(--logo-height) + 8px);
+    padding-top: 4px;
+    padding-bottom: 4px;
   }
 }
 
-/* ===== 暗色模式柔光（可选） ===== */
+/* ============================================================
+   小屏手机：≤ 420px
+   ============================================================ */
+@media (max-width: 420px) {
+  :root {
+    --logo-width: clamp(130px, 44vw, 170px);
+    --logo-radius: 8px;
+  }
+}
+
+/* ============================================================
+   超宽屏锁定
+   ============================================================ */
+@media (min-width: 1920px) {
+  :root {
+    --logo-width: 320px;
+  }
+}
+
+/* ============================================================
+   暗色模式柔光（可选）
+   ============================================================ */
 @media (prefers-color-scheme: dark) {
   #site-name img,
   #site-logo img,
