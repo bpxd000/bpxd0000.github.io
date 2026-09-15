@@ -1,28 +1,72 @@
+/* ===== 左上角 logo（图片形式） ===== */
 #site-name img,
 #site-logo img,
 .site-name-img {
   content: url("/img/logo.svg");
+  display: block;
+  width: 300px;
   height: 72px;
-  width: auto;
   border-radius: 16px;
+  object-fit: contain;
   vertical-align: middle;
 }
 
+/* ===== 用图片替换站点标题文字 ===== */
 #site-name .title,
 #site-logo .title {
-  font-size: 0 !important;
+  display: block;
+  font-size: 0 !important;          /* 隐藏原文字 */
+  line-height: 0 !important;
+  color: transparent !important;
   width: 300px !important;
   height: 72px !important;
   padding: 0 !important;
+  margin: 0 !important;
   background: url("/img/logo.svg") no-repeat center / contain !important;
 }
 
-#site-header, .navbar { min-height: 72px; }
+/* ===== 头部容器：不要写死 72px，用上下留白撑开 ===== */
+#site-header,
+.navbar {
+  min-height: 72px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  box-sizing: border-box;
+}
 
-@media (max-width: 768px) {
-  #site-name img, #site-logo img, .site-name-img { height: 54px; }
+/* ===== 平板 ===== */
+@media (max-width: 1024px) {
+  #site-name img, #site-logo img, .site-name-img {
+    width: 240px; height: 58px;
+  }
   #site-name .title, #site-logo .title {
-    width: 225px !important;
-    height: 54px !important;
+    width: 240px !important; height: 58px !important;
+  }
+}
+
+/* ===== 手机 ===== */
+@media (max-width: 768px) {
+  #site-name img, #site-logo img, .site-name-img {
+    width: 200px; height: 48px;
+    border-radius: 12px;
+  }
+  #site-name .title, #site-logo .title {
+    width: 200px !important; height: 48px !important;
+  }
+  #site-header, .navbar {
+    min-height: 48px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+
+/* ===== 小屏手机 ===== */
+@media (max-width: 420px) {
+  #site-name img, #site-logo img, .site-name-img {
+    width: 168px; height: 40px;
+    border-radius: 10px;
+  }
+  #site-name .title, #site-logo .title {
+    width: 168px !important; height: 40px !important;
   }
 }
