@@ -1,72 +1,82 @@
-/* ===== 左上角 logo（图片形式） ===== */
+/* ============================================================
+   站点 Logo 全终端自适应方案
+   基准：300×72（比例 4.1667 : 1）
+   原理：用 clamp(最小值, 视口百分比, 最大值) 连续插值
+   ============================================================ */
+
+:root {
+  /* 基准尺寸 */
+  --logo-w: 300;
+  --logo-h: 72;
+  --logo-ratio: 4.1667;          /* 300 / 72 */
+
+  /* 自适应宽度：最小 150px，随视口 22vw 增长，最大 300px */
+  --logo-width: clamp(150px, 22vw, 300px);
+  /* 高度由宽度除以比例推导，保证绝不变形 */
+  --logo-height: calc(var(--logo-width) / var(--logo-ratio));
+  /* 圆角随尺寸缩放 */
+  --logo-radius: clamp(8px, calc(var(--logo-width) / 18.75), 16px);
+}
+
+/* ===== 图标形态（img / .site-name-img） ===== */
 #site-name img,
 #site-logo img,
 .site-name-img {
   content: url("/img/logo.svg");
   display: block;
-  width: 300px;
-  height: 72px;
-  border-radius: 16px;
+  width: var(--logo-width);
+  height: var(--logo-height);
+  max-width: 100%;
+  border-radius: var(--logo-radius);
   object-fit: contain;
   vertical-align: middle;
 }
 
-/* ===== 用图片替换站点标题文字 ===== */
+/* ===== 文字标题替换为图片 ===== */
 #site-name .title,
 #site-logo .title {
   display: block;
-  font-size: 0 !important;          /* 隐藏原文字 */
+  font-size: 0 !important;
   line-height: 0 !important;
   color: transparent !important;
-  width: 300px !important;
-  height: 72px !important;
+  width: var(--logo-width) !important;
+  height: var(--logo-height) !important;
   padding: 0 !important;
   margin: 0 !important;
   background: url("/img/logo.svg") no-repeat center / contain !important;
+  border-radius: var(--logo-radius);
 }
 
-/* ===== 头部容器：不要写死 72px，用上下留白撑开 ===== */
+/* ===== 头部容器：跟随 logo 撑开，留出上下呼吸空间 ===== */
 #site-header,
 .navbar {
-  min-height: 72px;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  min-height: calc(var(--logo-height) + 12px);
+  padding-top: clamp(3px, 0.5vw, 6px);
+  padding-bottom: clamp(3px, 0.5vw, 6px);
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
 }
 
-/* ===== 平板 ===== */
-@media (max-width: 1024px) {
-  #site-name img, #site-logo img, .site-name-img {
-    width: 240px; height: 58px;
-  }
-  #site-name .title, #site-logo .title {
-    width: 240px !important; height: 58px !important;
-  }
-}
-
-/* ===== 手机 ===== */
-@media (max-width: 768px) {
-  #site-name img, #site-logo img, .site-name-img {
-    width: 200px; height: 48px;
-    border-radius: 12px;
-  }
-  #site-name .title, #site-logo .title {
-    width: 200px !important; height: 48px !important;
-  }
-  #site-header, .navbar {
-    min-height: 48px;
-    padding-top: 4px;
-    padding-bottom: 4px;
+/* ===== 极窄屏兜底（< 340px） ===== */
+@media (max-width: 340px) {
+  :root {
+    --logo-width: 140px;
   }
 }
 
-/* ===== 小屏手机 ===== */
-@media (max-width: 420px) {
-  #site-name img, #site-logo img, .site-name-img {
-    width: 168px; height: 40px;
-    border-radius: 10px;
+/* ===== 大屏上限锁定，避免在 2K/4K 上过大 ===== */
+@media (min-width: 1600px) {
+  :root {
+    --logo-width: 300px;
   }
-  #site-name .title, #site-logo .title {
-    width: 168px !important; height: 40px !important;
+}
+
+/* ===== 可选：暗色模式下给 logo 一层柔光，更贴背景 ===== */
+@media (prefers-color-scheme: dark) {
+  #site-name img,
+  #site-logo img,
+  .site-name-img {
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.25));
   }
 }
