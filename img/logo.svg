@@ -42,7 +42,7 @@
           fill="url(#b_seal)" stroke="url(#b_gold)" stroke-width="0.9"/>
     <text x="266" y="26" text-anchor="middle" dominant-baseline="central"
           font-family="'Kaiti SC','KaiTi',serif" font-size="16" font-weight="bold"
-          fill="#fdf3dc">山</text>
+          fill="#fdf3dc">险</text>
 
     <!-- 主字 -->
     <text x="150" y="38" text-anchor="middle" dominant-baseline="central"
