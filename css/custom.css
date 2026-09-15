@@ -12,8 +12,8 @@
 #site-name .title,
 #site-logo .title {
   font-size: 0 !important;                     /* 隐藏原文字 */
-  width: 210px !important;                     /* 图标宽度 */
-  height: 50px !important;                     /* 图标高度 */
+  width: 300px !important;                     /* 图标宽度 */
+  height: 85px !important;                     /* 图标高度 */
   padding: 0 !important;
   background: url("/img/logo.svg") no-repeat center / contain !important;
 } 
