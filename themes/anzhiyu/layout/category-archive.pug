@@ -1,0 +1,10 @@
+extends includes/layout.pug
+
+block content
+  include ./includes/mixins/article-sort.pug
+  // 筛选对应分类文章，得到普通数组
+  - let targetPosts = site.posts.filter(function(post){ return post.categories.some(function(cat){ return cat.name === page.category; }); })
+  #archive
+    .article-sort-title= _p('page.articles') + ' - ' + targetPosts.length
+    +articleSort(targetPosts, page.current)
+    include includes/pagination.pug

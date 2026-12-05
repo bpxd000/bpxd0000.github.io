@@ -1,0 +1,34 @@
+/* ===== 左上角站点图标（图片形式） ===== */
+#site-name img,
+#site-logo img,
+.site-name-img {
+  content: url("/img/logo.svg");
+  height: 72px;
+  width: auto;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+
+/* ===== 左上角站点标题用图片 logo 替换 ===== */
+#site-name .title,
+#site-logo .title {
+  font-size: 0 !important;                     /* 隐藏原文字 */
+  width: 300px !important;                     /* 图标宽度 */
+  height: 72px !important;                     /* 图标高度 */
+  padding: 0 !important;
+  background: url("/img/logo.svg") no-repeat center / contain !important;
+}
+
+/* ===== 移动端自适应（可选） ===== */
+@media (max-width: 768px) {
+  #site-name img,
+  #site-logo img,
+  .site-name-img {
+    height: 54px;
+  }
+  #site-name .title,
+  #site-logo .title {
+    width: 225px !important;
+    height: 54px !important;
+  }
+}

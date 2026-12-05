@@ -1,0 +1,12 @@
+extends includes/layout.pug
+
+block content
+  - let filterKey = page.filter_category || ''
+  if filterKey
+    script.
+      document.documentElement.dataset.filterCategory = "#{filterKey}"
+  include ./includes/mixins/article-sort.pug
+  #archive
+    .article-sort-title= `${_p('page.articles')} - ${getArchiveLength()}`
+    +articleSort(site.posts, page.current)
+    include includes/pagination.pug
